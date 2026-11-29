@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: localization
+      POSTGRES_USER: loc_user
+      POSTGRES_PASSWORD: loc_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loc_user -d localization"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/localization
+      SPRING_DATASOURCE_USERNAME: loc_user
+      SPRING_DATASOURCE_PASSWORD: loc_pass
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
