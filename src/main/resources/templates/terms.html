@@ -24,13 +24,16 @@
 
 <table>
     <thead>
-    <tr><th>ID</th><th>Ключ</th><th>Исходный текст</th></tr>
+    <tr><th>ID</th><th>Ключ</th><th>Исходный текст</th><th>Действия</th></tr>
     </thead>
     <tbody>
     <tr th:each="t : ${terms}">
         <td th:text="${t.id}"></td>
         <td th:text="${t.key}"></td>
         <td th:text="${t.sourceText}"></td>
+        <td>
+            <a th:href="@{'/terms/' + ${t.id} + '/translations'}" class="btn">Переводы</a>
+        </td>
     </tr>
     </tbody>
 </table>

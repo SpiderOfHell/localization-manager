@@ -9,9 +9,9 @@
         table { width: 100%; border-collapse: collapse; margin-top: 24px; }
         th, td { padding: 10px 12px; border-bottom: 1px solid #ddd; text-align: left; }
         th { background: #f5f5f5; }
-        .btn { padding: 6px 12px; background: #2563eb; color: #fff; border: none; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 14px; }
+        .btn { padding: 8px 14px; background: #2563eb; color: #fff; border: none; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 14px; }
         .btn-sm { padding: 4px 8px; font-size: 12px; }
-        select { padding: 6px; border-radius: 6px; border: 1px solid #ccc; }
+        select, input[type="text"] { padding: 6px; border-radius: 6px; border: 1px solid #ccc; }
     </style>
 </head>
 <body>
@@ -19,12 +19,20 @@
 <h1>Переводы: <span th:text="${term.key}"></span></h1>
 <p><strong>Исходный текст:</strong> <span th:text="${term.sourceText}"></span></p>
 
-<div sec:authorize="hasRole('MANAGER')" style="color: green; font-weight: bold;">
+<div sec:authorize="hasRole('MANAGER')" style="color: green; font-weight: bold; margin-bottom: 10px;">
     Вы вошли как Менеджер. Вам доступна смена статусов.
 </div>
-<div sec:authorize="hasRole('TRANSLATOR')" style="color: blue; font-weight: bold;">
+<div sec:authorize="hasRole('TRANSLATOR')" style="color: blue; font-weight: bold; margin-bottom: 10px;">
     Вы вошли как Переводчик. Вы можете только просматривать статусы.
 </div>
+<form th:action="@{'/terms/' + ${term.id} + '/translations'}" method="post" style="margin: 20px 0; display: flex; gap: 10px;">
+    <select name="languageId" required>
+        <option value="" disabled selected>Выберите язык</option>
+        <option th:each="lang : ${languages}" th:value="${lang.id}" th:text="${lang.name}"></option>
+    </select>
+    <input type="text" name="value" placeholder="Текст перевода" required style="flex-grow: 1;">
+    <button type="submit" class="btn">Добавить перевод</button>
+</form>
 
 <table>
     <thead>
@@ -40,7 +48,7 @@
                 <select name="status">
                     <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == t.status}"></option>
                 </select>
-                <button type="submit" class="btn btn-sm">Сменить</button>
+                <button type="submit" class="btn btn-sm" style="margin-left: 5px;">Сменить</button>
             </form>
         </td>
     </tr>

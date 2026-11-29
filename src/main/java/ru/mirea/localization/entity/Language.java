@@ -1,12 +1,14 @@
 package ru.mirea.localization.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "languages")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 public class Language {
     @Id
@@ -14,8 +16,13 @@ public class Language {
     private Long id;
 
     @Column(nullable = false, unique = true)
-    private String code; // "ru", "en", "de"
+    private String code;
 
     @Column(nullable = false)
-    private String name; // "Русский", "English"
+    private String name;
+
+    public Language(String code, String name) {
+        this.code = code;
+        this.name = name;
+    }
 }

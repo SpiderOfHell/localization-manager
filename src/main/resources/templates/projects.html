@@ -16,7 +16,12 @@
     </style>
 </head>
 <body>
-<h1>🎮 Проекты локализации</h1>
+<div style="display: flex; justify-content: space-between; align-items: center;">
+    <h1 style="margin: 0;">🎮 Проекты локализации</h1>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="btn btn-danger">Выйти</button>
+    </form>
+</div>
 
 <form th:action="@{/projects}" method="post" style="margin-top: 20px;">
     <input type="text" name="name" placeholder="Название проекта" required>
