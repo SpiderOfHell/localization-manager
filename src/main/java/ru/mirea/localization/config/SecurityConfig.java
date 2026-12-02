@@ -36,7 +36,7 @@ public class SecurityConfig {
     @Bean
     public UserDetailsService users() {
         UserDetails translator = User.withUsername("translator")
-                .password("{noop}pass") // {noop} означает "без шифрования" для простоты курсовой
+                .password("{noop}pass")
                 .roles("TRANSLATOR")
                 .build();
         UserDetails manager = User.withUsername("manager")

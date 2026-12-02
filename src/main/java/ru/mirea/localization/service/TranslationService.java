@@ -24,7 +24,6 @@ public class TranslationService {
     }
 
     public void changeStatus(Long translationId, TranslationStatus newStatus) {
-        // Проверка: менять статус может только менеджер
         boolean isManager = SecurityContextHolder.getContext().getAuthentication()
                 .getAuthorities().stream()
                 .anyMatch(a -> a.getAuthority().equals("ROLE_MANAGER"));
