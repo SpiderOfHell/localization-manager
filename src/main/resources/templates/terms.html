@@ -26,6 +26,10 @@
     </div>
 </div>
 
+<div th:if="${errorMessage}" th:text="${errorMessage}" 
+     style="color: #dc2626; font-weight: bold; margin-bottom: 10px;">
+</div>
+
 <form th:action="@{'/projects/' + ${project.id} + '/terms'}" method="post" style="margin-top: 20px;">
     <input type="text" name="key" placeholder="Ключ (например, menu.start)" required>
     <input type="text" name="sourceText" placeholder="Исходный текст" required>
@@ -43,6 +47,11 @@
         <td th:text="${t.sourceText}"></td>
         <td>
             <a th:href="@{'/terms/' + ${t.id} + '/translations'}" class="btn btn-green">Переводы</a>
+        </td>
+        <td>
+            <form th:action="@{'/projects/' + ${project.id} + '/terms/' + ${t.id} + '/delete'}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger">Удалить</button>
+            </form>
         </td>
     </tr>
     </tbody>

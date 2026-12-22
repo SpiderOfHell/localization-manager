@@ -18,6 +18,18 @@ public class TermService {
     }
 
     public Term save(Term term) {
-        return termRepository.save(term);
+        if (termRepository.existsByProjectIdAndKey(term.getProject().getId(), term.getKey())) {
+            throw new IllegalArgumentException("Термин с таким ключом уже существует в проекте");
+            }
+            return termRepository.save(term);
+        }
+        public void deleteById(Long id) { termRepository.deleteById(id); }
+        public long calculateProjectProgress(Long projectId) {
+        List<Term> terms = termRepository.findByProjectId(projectId);
+        if (terms.isEmpty()) return 0;
+        long translatedTerms = terms.stream()
+                .filter(t -> !t.getTranslations().isEmpty())
+                .count();
+        return (translatedTerms * 100) / terms.size();
     }
 }

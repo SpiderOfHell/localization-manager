@@ -19,9 +19,19 @@ public class TranslationService {
         return translationRepository.findByTermId(termId);
     }
 
+    public List<Translation> searchTranslations(String query) {
+        return translationRepository.searchTranslations(query);
+    }
+
     public Translation save(Translation translation) {
+    if (translationRepository.existsByTermIdAndLanguageId(
+            translation.getTerm().getId(), translation.getLanguage().getId())) {
+            throw new IllegalArgumentException("Перевод для этого языка уже существует");
+        }
+        translation.setStatus(TranslationStatus.NEW);
         return translationRepository.save(translation);
     }
+
 
     public void changeStatus(Long translationId, TranslationStatus newStatus) {
         boolean isManager = SecurityContextHolder.getContext().getAuthentication()
@@ -37,4 +47,5 @@ public class TranslationService {
         t.setStatus(newStatus);
         translationRepository.save(t);
     }
+    public void deleteById(Long id) { translationRepository.deleteById(id); }
 }

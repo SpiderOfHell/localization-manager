@@ -19,6 +19,10 @@
 <h1>Переводы: <span th:text="${term.key}"></span></h1>
 <p><strong>Исходный текст:</strong> <span th:text="${term.sourceText}"></span></p>
 
+<div th:if="${errorMessage}" th:text="${errorMessage}" 
+     style="color: #dc2626; font-weight: bold; margin-bottom: 10px;">
+</div>
+
 <div sec:authorize="hasRole('MANAGER')" style="color: green; font-weight: bold; margin-bottom: 10px;">
     Вы вошли как Менеджер. Вам доступна смена статусов.
 </div>
@@ -49,6 +53,11 @@
                     <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == t.status}"></option>
                 </select>
                 <button type="submit" class="btn btn-sm" style="margin-left: 5px;">Сменить</button>
+            </form>
+        </td>
+        <td>
+            <form th:action="@{'/terms/' + ${term.id} + '/translations/' + ${t.id} + '/delete'}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
             </form>
         </td>
     </tr>

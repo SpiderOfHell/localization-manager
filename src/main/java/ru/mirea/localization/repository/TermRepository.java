@@ -6,4 +6,6 @@ import java.util.List;
 
 public interface TermRepository extends JpaRepository<Term, Long> {
     List<Term> findByProjectId(Long projectId);
+
+    boolean existsByProjectIdAndKey(Long projectId, String key);
 }

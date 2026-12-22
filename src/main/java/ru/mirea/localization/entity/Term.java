@@ -8,7 +8,9 @@ import java.util.List;
 import java.util.ArrayList;
 
 @Entity
-@Table(name = "terms")
+@Table(name = "terms", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"project_id", "key"})
+})
 @Getter
 @Setter
 @NoArgsConstructor

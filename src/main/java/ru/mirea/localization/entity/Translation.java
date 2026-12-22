@@ -6,7 +6,9 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "translations")
+@Table(name = "translations", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"term_id", "language_id"})
+})
 @Getter
 @Setter
 @NoArgsConstructor

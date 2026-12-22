@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ru.mirea.localization.entity.Term;
 import ru.mirea.localization.entity.Translation;
 import ru.mirea.localization.entity.TranslationStatus;
@@ -24,18 +25,26 @@ public class TranslationController {
         Term term = termRepository.findById(termId).orElseThrow();
         model.addAttribute("term", term);
         model.addAttribute("translations", translationService.findByTermId(termId));
-        model.addAttribute("newTranslation", new Translation());
         model.addAttribute("statuses", TranslationStatus.values());
         model.addAttribute("languages", languageRepository.findAll());
         return "translations";
     }
 
     @PostMapping
-    public String create(@PathVariable Long termId, @ModelAttribute Translation translation, @RequestParam Long languageId) {
-        Term term = termRepository.findById(termId).orElseThrow();
-        translation.setTerm(term);
-        translation.setLanguage(languageRepository.findById(languageId).orElseThrow());
-        translationService.save(translation);
+    public String create(@PathVariable Long termId,
+                        @RequestParam Long languageId,
+                        @RequestParam String value,
+                        RedirectAttributes redirectAttributes) {
+        try {
+            Term term = termRepository.findById(termId).orElseThrow();
+            Translation translation = new Translation();
+            translation.setTerm(term);
+            translation.setLanguage(languageRepository.findById(languageId).orElseThrow());
+            translation.setValue(value);
+            translationService.save(translation);
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+        }
         return "redirect:/terms/" + termId + "/translations";
     }
 
@@ -44,5 +53,11 @@ public class TranslationController {
                                @RequestParam TranslationStatus status) {
         translationService.changeStatus(id, status);
         return "redirect:/terms/" + termId + "/translations";
+    }
+
+    @PostMapping("/{id}/delete")
+    public String delete(@PathVariable Long termId, @PathVariable Long id) {
+       translationService.deleteById(id);
+       return "redirect:/terms/" + termId + "/translations";
     }
 }

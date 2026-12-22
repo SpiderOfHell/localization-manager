@@ -11,4 +11,6 @@ public interface TranslationRepository extends JpaRepository<Translation, Long> 
 
     @Query("SELECT t FROM Translation t WHERE LOWER(t.value) LIKE LOWER(CONCAT('%', :query, '%'))")
     List<Translation> searchTranslations(@Param("query") String query);
+
+    boolean existsByTermIdAndLanguageId(Long termId, Long languageId);
 }
